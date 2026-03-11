@@ -1,0 +1,107 @@
+html,
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: 16px;
+  min-height: 100%;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(124.34deg, #0b0b0b 29.71%, #535376 141.14%),
+    linear-gradient(62.03deg, #080808 0%, #111111 67.98%);
+  background-attachment: fixed;
+}
+
+.background::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+      700px 700px at 100% 0%,
+      rgba(188, 188, 255, 0.18),
+      transparent 80%
+    ),
+    radial-gradient(
+      1400px 1400px at 65% 15%,
+      rgba(117, 117, 196, 0.045),
+      transparent 85%
+    ),
+    radial-gradient(
+      300px 300px at 25% 45%,
+      rgba(117, 117, 196, 0.08),
+      transparent 75%
+    );
+  filter: blur(200px);
+}
+
+.background::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+      to right,
+      rgba(117, 117, 196, 0.12) 0 1px,
+      transparent 1px 100px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(117, 117, 196, 0.12) 0 1px,
+      transparent 1px 100px
+    );
+  opacity: 0.9;
+  mix-blend-mode: normal;
+  mask-image: radial-gradient(ellipse at center, black 50%, transparent 80%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 50%,
+    transparent 80%
+  );
+}
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+:root {
+  --color-white-1: #ffffff;
+  --color-white-2: #f3f3f3;
+  --color-grey-1: #b4b4b4;
+  --color-grey-2: #525252;
+  --color-grey-3: #737373;
+  --color-purple: #7575c4;
+  --color-black-1: #0f0f0f;
+  --color-black-2: #1d1d1d;
+  --color-black-3: #2b2b2b;
+  --color-black-4: #0a0a0a;
+  --color-blue: #0c87e1;
+  --color-green: #019161;
+  --color-orange: #ff7a00;
+
+  --font-weight-thin: 100;
+  --font-weight-extra-light: 200;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semi-bold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extra-bold: 800;
+  --font-weight-black: 900;
+
+  --font-size-xs: 12px;
+  --font-size-sm-1: 14px;
+  --font-size-sm-2: 15px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 32px;
+  --font-size-4xl: 36px;
+  --font-size-5xl: 40px;
+}

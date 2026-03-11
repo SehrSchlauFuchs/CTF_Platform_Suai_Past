@@ -1,0 +1,87 @@
+.navbar {
+  position: relative;
+  z-index: 1000;
+  height: 50px;
+  margin: 10px 10px 0 10px;
+  background-color: var(--color-black-1);
+  border-radius: 7px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navbarInner {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbarContainer {
+  display: flex;
+  gap: 24px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.navbarLink {
+  font-weight: var(--font-weight-medium);
+  color: inherit;
+}
+
+.navbarLogo {
+  font-family: "Gochi Hand", cursive;
+
+  color: var(--color-purple);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-regular);
+}
+
+.userMenu {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: max-content;
+}
+
+.icon {
+  width: 10px;
+  height: 10px;
+}
+
+.activeTab {
+  color: var(--color-purple);
+  font-weight: var(--font-weight-bold);
+}
+
+.activeTab svg {
+  fill: var(--color-purple);
+}
+
+.nonActiveTab {
+  color: var(--color-grey-1);
+}
+
+.nonActiveTab svg {
+  fill: var(--color-grey-1);
+}
+
+@media (max-width: 900px) {
+  .navbarLink {
+    display: none;
+  }
+  .navbarContainer {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbarLink {
+    display: none;
+  }
+  .navbarContainer {
+    gap: 25px;
+  }
+}
