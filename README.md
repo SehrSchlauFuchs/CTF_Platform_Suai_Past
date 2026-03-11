@@ -299,12 +299,7 @@ ports:
 
 ---
 
-## 📞 Контакты
 
-- **Backend**: @drt_s_s
-- **Frontend**: @ss3ren
-
----
 
 ## 📝 Лицензия
 
