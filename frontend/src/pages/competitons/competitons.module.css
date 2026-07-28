@@ -67,3 +67,33 @@
     grid-template-columns: 1fr;
   }
 }
+
+.resultsTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--color-black-2);
+}
+
+.th {
+  text-align: left;
+  padding: 12px 16px;
+  font-family: "Share Tech Mono", monospace;
+  color: var(--color-green);
+  border-bottom: 2px solid var(--color-black-2);
+  text-transform: uppercase;
+}
+
+.td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--color-white-2);
+}
+
+.rank1 { color: #f59e0b; font-weight: bold; }
+.rank2 { color: #d1d5db; font-weight: bold; }
+.rank3 { color: #b45309; font-weight: bold; }
+

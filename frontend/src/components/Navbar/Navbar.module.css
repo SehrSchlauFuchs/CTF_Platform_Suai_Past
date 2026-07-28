@@ -1,13 +1,25 @@
 .navbar {
   position: relative;
   z-index: 1000;
-  height: 50px;
-  margin: 10px 10px 0 10px;
+  height: 60px;
+  margin: 15px 15px 0 15px;
   background-color: var(--color-black-1);
-  border-radius: 7px;
+  border: 1px solid var(--color-black-2);
+  clip-path: polygon(
+    0 10px, 10px 0,
+    calc(100% - 10px) 0, 100% 10px,
+    100% calc(100% - 10px), calc(100% - 10px) 100%,
+    10px 100%, 0 calc(100% - 10px)
+  );
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: all 0.2s ease;
+}
+
+.navbar:hover {
+  border-color: var(--color-purple);
+  box-shadow: var(--box-shadow-neon-secondary);
 }
 
 .navbarInner {
@@ -27,37 +39,55 @@
 }
 
 .navbarLink {
-  font-weight: var(--font-weight-medium);
+  font-family: "Share Tech Mono", monospace;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: inherit;
 }
 
 .navbarLogo {
-  font-family: "Gochi Hand", cursive;
-
+  font-family: "Orbitron", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
   color: var(--color-purple);
   font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-black);
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
 }
 
 .userMenu {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 6px;
   min-width: max-content;
+  transition: all 0.15s ease;
+}
+
+.userMenu:hover {
+  color: var(--color-green);
+  text-shadow: 0 0 8px rgba(0, 255, 136, 0.4);
+}
+
+.userMenu:hover svg {
+  fill: var(--color-green);
+  filter: drop-shadow(0 0 3px var(--color-green));
 }
 
 .icon {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
 }
 
 .activeTab {
   color: var(--color-purple);
   font-weight: var(--font-weight-bold);
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
 }
 
 .activeTab svg {
   fill: var(--color-purple);
+  filter: drop-shadow(0 0 4px var(--color-purple));
 }
 
 .nonActiveTab {

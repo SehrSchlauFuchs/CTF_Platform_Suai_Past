@@ -24,10 +24,11 @@ export function useCompetitions() {
 
   const filteredCompetitions = competitions.filter((competition) => {
     if (filter === "all") return true;
-    return (
-      getStatusInfo(competition.data.end_at, competition.data.start_at)
-        .status === filter
-    );
+    const status = getStatusInfo(competition.data.status).status;
+    if (filter === "upcoming") {
+      return status === "scheduled" || status === "planning" || status === "upcoming";
+    }
+    return status === filter;
   });
 
   return {

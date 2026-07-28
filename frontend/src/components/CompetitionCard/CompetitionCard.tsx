@@ -1,53 +1,106 @@
-import { Link } from "react-router-dom";
 import styles from "./CompetitionCard.module.css";
 import type { Competition } from "@/api";
-
+import { useContext, useState } from "react";
+import { Context } from "@/App";
 import ParticipantsIcon from "@/assets/icons/ParticipantsIcon";
-
 import { useNavigate } from "react-router-dom";
 
 interface Props {
   competition: Competition;
+  onShowScoreboard?: (competition: Competition) => void;
 }
 
-export const getStatusInfo = (endTime: string, startTime: string) => {
-  const dateNow = new Date();
-  let endTimeDate = new Date(endTime);
-  let startTimeDate = new Date(startTime);
-  if (startTimeDate < dateNow && dateNow < endTimeDate) {
-    return { label: "Активно", status: "active", className: styles.active };
-  } else {
-    if (startTimeDate > dateNow) {
+export const getStatusInfo = (status: string) => {
+  switch (status?.toUpperCase()) {
+    case "PLANNING":
       return {
-        label: "Предстоящее",
-        status: "upcoming",
+        label: "Планируемое",
+        status: "planning",
         className: styles.upcoming,
       };
-    } else {
+    case "SCHEDULED":
+      return {
+        label: "Запланированное",
+        status: "scheduled",
+        className: styles.upcoming,
+      };
+    case "ACTIVE":
+      return {
+        label: "Идет",
+        status: "active",
+        className: styles.active,
+      };
+    case "COMPLETED":
       return {
         label: "Завершено",
         status: "completed",
         className: styles.completed,
       };
-    }
+    default:
+      return {
+        label: "Неизвестно",
+        status: "unknown",
+        className: "",
+      };
   }
 };
 
-export default function CompetitionCard({ competition }: Props) {
+export default function CompetitionCard({ competition, onShowScoreboard }: Props) {
   const navigate = useNavigate();
+  const { store } = useContext(Context);
+  const [showAuthWarning, setShowAuthWarning] = useState(false);
 
   const formatDate = (date: string) =>
     new Date(date).toLocaleDateString("ru-RU");
-  const statusInfo = getStatusInfo(
-    competition.data.end_at,
-    competition.data.start_at
-  );
+  const statusInfo = getStatusInfo(competition.data.status);
   const isCompleted = statusInfo.status === "completed";
-  const canRegister = statusInfo.status !== "completed";
-  const canParticipate = statusInfo.status !== "completed";
+  const canRegister = statusInfo.status === "scheduled" || statusInfo.status === "active";
+  const canParticipate = statusInfo.status === "active";
+
+  const handleCardClick = () => {
+    if (isCompleted && onShowScoreboard) {
+      onShowScoreboard(competition);
+      return;
+    }
+    if (!store.isAuth) {
+      setShowAuthWarning(true);
+    } else {
+      navigate(`/competitions/${competition.id}`);
+    }
+  };
+
+  const handleActionClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!store.isAuth) {
+      setShowAuthWarning(true);
+    } else {
+      navigate(`/competitions/${competition.id}`);
+    }
+  };
+
+  const handleResultsClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (onShowScoreboard) {
+      onShowScoreboard(competition);
+    }
+  };
 
   return (
-    <div className={styles.competitionCard}>
+    <div className={styles.competitionCard} onClick={handleCardClick} style={{ cursor: "pointer" }}>
+      {showAuthWarning && (
+        <div 
+          className={styles.authWarningOverlay} 
+          onClick={(e) => {
+            e.stopPropagation();
+            setShowAuthWarning(false);
+          }}
+        >
+          <div className={styles.authWarningBox}>
+            <span className={styles.authWarningText}>доступно только зарегистрированным пользователям</span>
+            <button className={styles.authWarningClose}>Закрыть</button>
+          </div>
+        </div>
+      )}
       <header className={styles.cardHeader}>
         <div className={styles.title}>
           <span className={styles.titleLabel}>{competition.data.name}</span>
@@ -79,28 +132,24 @@ export default function CompetitionCard({ competition }: Props) {
         {canRegister ? (
           <button
             className={`${styles.registerButton} ${styles.registerButtonActive}`}
-            onClick={() => {
-              navigate(`/competitions/${competition.id}`);
-            }}
+            onClick={handleActionClick}
           >
             Зарегистрироваться
           </button>
         ) : (
-          <button className={`${styles.registerButton} ${styles.nonactive}`}>
+          <button className={`${styles.registerButton} ${styles.nonactive}`} onClick={(e) => e.stopPropagation()}>
             Зарегистрироваться
           </button>
         )}
         {canParticipate ? (
           <button
             className={`${styles.participateButton} ${styles.participateButtonActive}`}
-            onClick={() => {
-              navigate(`/competitions/${competition.id}`);
-            }}
+            onClick={handleActionClick}
           >
             Участвовать
           </button>
         ) : (
-          <button className={`${styles.participateButton} ${styles.nonactive}`}>
+          <button className={`${styles.participateButton} ${styles.nonactive}`} onClick={(e) => e.stopPropagation()}>
             Участвовать
           </button>
         )}
@@ -110,13 +159,14 @@ export default function CompetitionCard({ competition }: Props) {
           <ParticipantsIcon />
           Участников: {competition.data.member_count}
         </div>
+
         {isCompleted && (
-          <Link
-            to={`/competitions/${competition.id}`}
-            className={styles.resultsLink}
+          <button
+            className={styles.resultsBtn}
+            onClick={handleResultsClick}
           >
             Результаты
-          </Link>
+          </button>
         )}
       </div>
     </div>

@@ -11,8 +11,10 @@ export type IUser = {
     organization: string;
     avatar_path: string;
     bio: string;
-    ctf_compete: string;
-    task_complete: string;
+    xp: number;
+    ctf_compete: number;
+    task_complete: number;
     contact: string;
+    is_admin: boolean;
   };
 };

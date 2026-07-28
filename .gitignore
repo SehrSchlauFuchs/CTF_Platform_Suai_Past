@@ -27,8 +27,11 @@ build/
 *.log
 
 # Environment variables
+.env
 .env.local
 .env.*.local
+
+# Planning & roadmap
 
 # OS
 .DS_Store

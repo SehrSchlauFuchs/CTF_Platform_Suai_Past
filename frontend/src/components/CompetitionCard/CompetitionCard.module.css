@@ -1,35 +1,56 @@
 .competitionCard {
   background-color: var(--color-black-1);
-  border-radius: 8px;
-  width: 554px;
+  border: 1px solid var(--color-black-2);
+  width: 100%;
+  max-width: 554px;
   min-height: 271px;
-  padding: 19px 15px 0 38px;
+  padding: 24px 20px 0 24px;
   display: flex;
   flex-direction: column;
   position: relative;
+  clip-path: polygon(
+    0 16px, 16px 0,
+    calc(100% - 16px) 0, 100% 16px,
+    100% calc(100% - 16px), calc(100% - 16px) 100%,
+    16px 100%, 0 calc(100% - 16px)
+  );
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.competitionCard:hover {
+  border-color: var(--color-green);
+  box-shadow: var(--box-shadow-neon);
+  transform: translateY(-3px);
 }
 
 .cardHeader {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .title {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  width: 341px;
-  height: 67px;
+  gap: 8px;
+  flex: 1;
 }
 
 .titleLabel {
+  font-family: "Orbitron", monospace;
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
+  color: var(--color-white-1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .titleDescription {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
   color: var(--color-grey-1);
+  line-height: 1.4;
 }
 
 .registerLink,
@@ -43,85 +64,126 @@
 
 .upcoming {
   background-color: var(--color-orange);
+  color: black;
+  box-shadow: 0 0 8px var(--color-orange);
 }
 
 .active {
   background-color: var(--color-green);
+  color: black;
+  box-shadow: 0 0 8px var(--color-green);
+}
+
+.completed {
+  background-color: var(--color-grey-3);
+  color: var(--color-white-2);
 }
 
 .status {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 95px;
-  height: 25px;
-  border-radius: 12px;
+  width: 105px;
+  height: 26px;
+  font-family: "Share Tech Mono", monospace;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  clip-path: polygon(
+    0 6px, 6px 0,
+    100% 0, 100% calc(100% - 6px),
+    calc(100% - 6px) 100%, 0 100%
+  );
 }
 
 .dates {
   display: flex;
-  margin-top: 20px;
-  gap: 77px;
+  margin-top: 24px;
+  gap: 40px;
 }
 
 .dateItem {
   display: flex;
   flex-direction: column;
+  gap: 4px;
 }
 
 .dateLabel {
+  font-family: "Share Tech Mono", monospace;
   font-size: var(--font-size-sm-1);
   font-weight: var(--font-weight-bold);
+  color: var(--color-blue);
+  text-transform: uppercase;
 }
 
 .dateValue {
   font-size: var(--font-size-xs);
-  color: var(--color-grey-1);
+  color: var(--color-white-2);
 }
 
 .actions {
-  margin-top: 51px;
+  margin-top: 30px;
   display: flex;
-  gap: 20px;
+  gap: 15px;
   justify-content: flex-end;
+  margin-bottom: 16px;
 }
 
 .registerButton,
 .participateButton {
   border: none;
-  border-radius: 5px;
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
+  font-family: "Share Tech Mono", monospace;
+  font-size: var(--font-size-sm-1);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
 }
 
 .registerButton {
-  width: 152px;
-  height: 25px;
-  background: var(--color-purple);
+  width: 170px;
+  clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
 }
 
 .participateButton {
-  width: 105px;
-  height: 25px;
-  background: var(--color-black-3);
+  width: 120px;
+  clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
 }
 
 .registerButtonActive {
   background: var(--color-purple);
+  color: white;
   cursor: pointer;
+}
+
+.registerButtonActive:hover {
+  background: white;
+  color: black;
+  box-shadow: var(--box-shadow-neon-secondary);
 }
 
 .participateButtonActive {
   background: var(--color-black-3);
+  border: 1px solid var(--color-blue);
+  color: var(--color-blue);
   cursor: pointer;
+}
+
+.participateButtonActive:hover {
+  background: var(--color-blue);
+  color: black;
+  box-shadow: var(--box-shadow-neon-tertiary);
 }
 
 .nonactive {
   background-color: transparent;
   border: 1px var(--color-black-2) solid;
-  color: var(--color-black-2);
+  color: var(--color-grey-2);
   cursor: not-allowed;
 }
 
@@ -130,25 +192,98 @@
   justify-content: space-between;
   align-items: center;
   background: var(--color-black-4);
-  width: calc(100% + 53px);
-  height: 32px;
-  margin-left: -38px;
-  margin-right: -15px;
+  border-top: 1px solid var(--color-black-2);
+  width: calc(100% + 44px);
+  height: 36px;
+  margin-left: -24px;
+  margin-right: -20px;
   margin-top: auto;
-  padding: 0 15px 0 10px;
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
+  padding: 0 20px 0 24px;
 }
 
 .participants {
   display: flex;
+  align-items: center;
   gap: 6px;
   color: var(--color-grey-1);
   font-size: var(--font-size-xs);
+  font-family: "Share Tech Mono", monospace;
+  text-transform: uppercase;
 }
 
-.resultsLink {
-  color: var(--color-purple);
+.participants svg {
+  fill: var(--color-grey-1);
+}
 
+.resultsLink,
+.resultsBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--color-purple);
+  font-family: "Share Tech Mono", monospace;
   font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.05em;
+  transition: all 0.15s ease;
+}
+
+.resultsLink:hover,
+.resultsBtn:hover {
+  color: white;
+  text-shadow: 0 0 8px var(--color-purple);
+}
+
+.authWarningOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 15, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.authWarningBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.authWarningText {
+  font-family: "Share Tech Mono", monospace;
+  color: var(--color-orange);
+  font-size: var(--font-size-sm-1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 10px rgba(255, 165, 0, 0.6);
+  line-height: 1.4;
+}
+
+.authWarningClose {
+  background: transparent;
+  border: 1px solid var(--color-green);
+  color: var(--color-green);
+  font-family: "Share Tech Mono", monospace;
+  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
+  padding: 6px 16px;
+  cursor: pointer;
+  clip-path: polygon(0 4px, 4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%);
+  transition: all 0.15s ease;
+}
+
+.authWarningClose:hover {
+  background: var(--color-green);
+  color: black;
+  box-shadow: var(--box-shadow-neon);
 }

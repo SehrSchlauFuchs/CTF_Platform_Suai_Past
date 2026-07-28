@@ -1,20 +1,39 @@
 .newsCard {
   background: var(--color-black-1);
-  border-radius: 8px;
+  border: 1px solid var(--color-black-2);
+  clip-path: polygon(
+    0 16px, 16px 0,
+    calc(100% - 16px) 0, 100% 16px,
+    100% calc(100% - 16px), calc(100% - 16px) 100%,
+    16px 100%, 0 calc(100% - 16px)
+  );
   overflow: hidden;
   cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.newsCard:hover {
+  border-color: var(--color-purple);
+  box-shadow: var(--box-shadow-neon-secondary);
+  transform: translateY(-2px);
 }
 
 .newsCardImage {
   width: 100%;
   height: 200px;
   overflow: hidden;
+  border-bottom: 1px solid var(--color-black-2);
 }
 
 .newsCardImage img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.newsCard:hover .newsCardImage img {
+  transform: scale(1.05);
 }
 
 .newsCardContent {
@@ -26,18 +45,24 @@
 }
 
 .newsCardTitle {
+  font-family: "Orbitron", monospace;
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white-1);
   margin: 0;
 }
 
 .newsCardDate {
+  font-family: "Share Tech Mono", monospace;
   font-size: 0.875rem;
+  color: var(--color-blue);
   margin-bottom: 1rem;
+  text-transform: uppercase;
 }
 
 .newsCardText {
   line-height: 1.5;
+  color: var(--color-white-2);
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -50,8 +75,21 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  border-radius: 6px;
+  background: var(--color-black-1);
+  border: 1px solid var(--color-black-2);
+  clip-path: polygon(
+    0 8px, 8px 0,
+    calc(100% - 8px) 0, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 8px) 100%,
+    8px 100%, 0 calc(100% - 8px)
+  );
   cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.newsCardCompact:hover {
+  border-color: var(--color-green);
+  box-shadow: var(--box-shadow-neon);
 }
 
 .newsCardCompactContent {
@@ -59,28 +97,38 @@
 }
 
 .newsCardCompactTitle {
+  font-family: "Orbitron", monospace;
   font-size: 1rem;
   font-weight: 500;
   margin: 0 0 0.25rem 0;
 }
 
 .newsCardCompactDate {
+  font-family: "Share Tech Mono", monospace;
   font-size: 0.875rem;
+  color: var(--color-blue);
   margin: 0;
 }
 
 .newsType {
   padding: 0.25rem 0.75rem;
-  border-radius: 20px;
+  font-family: "Share Tech Mono", monospace;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   white-space: nowrap;
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
 }
 
 .newsType.upcoming {
-  background: #dbeafe;
+  background: rgba(0, 255, 136, 0.2);
+  color: var(--color-green);
+  border: 1px solid var(--color-green);
 }
 
 .newsType.past {
-  background: #f3f4f6;
+  background: rgba(138, 138, 159, 0.15);
+  color: var(--color-grey-1);
+  border: 1px solid var(--color-grey-1);
 }

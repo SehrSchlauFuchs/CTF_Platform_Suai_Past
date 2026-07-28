@@ -1,5 +1,16 @@
+.layoutWrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
 .content {
   padding-top: 20px;
   display: flex;
   justify-content: center;
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
 }
+

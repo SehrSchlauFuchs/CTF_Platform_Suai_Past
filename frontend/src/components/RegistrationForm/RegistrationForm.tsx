@@ -4,7 +4,7 @@ import LineIcon from "@/assets/icons/LineIcon";
 import RequiredIcon from "@/assets/icons/RequiredIcon";
 
 import { observer } from "mobx-react-lite";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Context } from "@/App";
 import { useNavigate } from "react-router-dom";
 import { useForm, type SubmitHandler } from "react-hook-form";
@@ -13,6 +13,9 @@ import { type RegisterRequest } from "../../models/request/IRegister";
 function RegistrationForm() {
   const { store } = useContext(Context);
   const navigate = useNavigate();
+  const [noUniversity, setNoUniversity] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const {
     register,
@@ -36,6 +39,7 @@ function RegistrationForm() {
       lastname: fullName[0] || "",
       firstname: fullName[1] || "",
       secondname: fullName[2] || "",
+      university: noUniversity ? "Без ВУЗа" : data.university,
     };
     if (
       Object.keys(newForm).every((key) =>
@@ -115,19 +119,31 @@ function RegistrationForm() {
           <div className={styles.field}>
             <div className={styles.formLabel}>
               <label className={styles.formLabelText}>ВУЗ</label>
-              <RequiredIcon />
+              {!noUniversity && <RequiredIcon />}
             </div>
             <input
-              placeholder="ГУЛАГ"
+              placeholder={noUniversity ? "Регистрация без ВУЗа" : "ГУАП"}
+              disabled={noUniversity}
               className={styles.formInputSingle}
               {...register("university", {
-                required: "Обязательное поле",
-                pattern: {
-                  value: /^[a-zA-Zа-яА-ЯёЁ]+$/,
-                  message: "Некорректный формат названия ВУЗА",
-                },
+                required: !noUniversity ? "Обязательное поле" : false,
+                pattern: !noUniversity ? {
+                  value: /^[a-zA-Zа-яА-ЯёЁ\s\-]+$/,
+                  message: "Некорректный формат названия ВУЗа",
+                } : undefined,
               })}
             />
+            <label className={styles.checkboxLabel} style={{ marginTop: '8px', cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={noUniversity}
+                onChange={(e) => {
+                  setNoUniversity(e.target.checked);
+                }}
+                className={styles.checkbox}
+              />
+              <span className={styles.checkboxLabelText}>Хочу зарегистрироваться пока без ВУЗа</span>
+            </label>
           </div>
 
           <div className={styles.doubleForm}>
@@ -176,22 +192,43 @@ function RegistrationForm() {
                 <label className={styles.formLabelText}>Пароль</label>
                 <RequiredIcon />
               </div>
-              <input
-                type="password"
-                placeholder="Введите пароль"
-                {...register("password", {
-                  required: "Обязательное поле",
-                  minLength: {
-                    value: 8,
-                    message: "Маленькая длина",
-                  },
-                  maxLength: {
-                    value: 50,
-                    message: "с ума сошел...",
-                  },
-                })}
-                className={styles.formInputDouble}
-              />
+              <div className={styles.passwordContainer}>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Введите пароль"
+                  {...register("password", {
+                    required: "Обязательное поле",
+                    minLength: {
+                      value: 8,
+                      message: "Маленькая длина",
+                    },
+                    maxLength: {
+                      value: 50,
+                      message: "с ума сошел...",
+                    },
+                  })}
+                  className={`${styles.formInputDouble} ${styles.passwordInput}`}
+                />
+                <button
+                  type="button"
+                  className={styles.showPasswordBtn}
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                      <path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                      <line x1="2" y1="2" x2="22" y2="22"/>
+                    </svg>
+                  ) : (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  )}
+                </button>
+              </div>
             </div>
             <div className={styles.field}>
               <div className={styles.formLabel}>
@@ -200,22 +237,43 @@ function RegistrationForm() {
                 </label>
                 <RequiredIcon />
               </div>
-              <input
-                type="password"
-                placeholder="Повторите пароль"
-                {...register("confirmPassword", {
-                  required: "Обязательное поле",
-                  minLength: {
-                    value: 8,
-                    message: "Маленькая длина",
-                  },
-                  maxLength: {
-                    value: 50,
-                    message: "с ума сошел...",
-                  },
-                })}
-                className={styles.formInputDouble}
-              />
+              <div className={styles.passwordContainer}>
+                <input
+                  type={showConfirmPassword ? "text" : "password"}
+                  placeholder="Повторите пароль"
+                  {...register("confirmPassword", {
+                    required: "Обязательное поле",
+                    minLength: {
+                      value: 8,
+                      message: "Маленькая длина",
+                    },
+                    maxLength: {
+                      value: 50,
+                      message: "с ума сошел...",
+                    },
+                  })}
+                  className={`${styles.formInputDouble} ${styles.passwordInput}`}
+                />
+                <button
+                  type="button"
+                  className={styles.showPasswordBtn}
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                >
+                  {showConfirmPassword ? (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                      <path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                      <line x1="2" y1="2" x2="22" y2="22"/>
+                    </svg>
+                  ) : (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         </div>

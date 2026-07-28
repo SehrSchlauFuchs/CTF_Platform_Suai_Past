@@ -1,0 +1,432 @@
+.usersPage {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.usersHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  color: var(--color-white-1);
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--color-grey-1);
+  margin: 0;
+  font-size: 1rem;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  background: rgba(18, 18, 26, 0.45);
+  border: 1px solid var(--color-black-2);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+}
+
+.searchWrapper {
+  flex: 1;
+  position: relative;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 10px 16px;
+  background: var(--color-black-3);
+  border: 1px solid var(--color-black-2);
+  color: var(--color-white-1);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.searchInput:focus {
+  border-color: var(--color-purple);
+  box-shadow: var(--box-shadow-neon-secondary);
+}
+
+.sortGroup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sortLabel {
+  color: var(--color-grey-1);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  font-family: "Share Tech Mono", monospace;
+  text-transform: uppercase;
+}
+
+.sortButtons {
+  display: flex;
+  background: var(--color-black-4);
+  border: 1px solid var(--color-black-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sortBtn {
+  background: transparent;
+  border: none;
+  color: var(--color-grey-1);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.sortBtnActive {
+  background: var(--color-purple);
+  color: var(--color-white-1);
+  box-shadow: var(--box-shadow-neon-secondary);
+}
+
+.listContainer {
+  background: rgba(18, 18, 26, 0.4);
+  border: 1px solid var(--color-black-2);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 80px 2fr 1fr 1fr 1fr;
+  padding: 1rem 1.5rem;
+  background: rgba(28, 28, 46, 0.5);
+  border-bottom: 1px solid var(--color-black-2);
+  font-family: "Share Tech Mono", monospace;
+  text-transform: uppercase;
+  color: var(--color-green);
+  font-weight: bold;
+}
+
+.userRow {
+  display: grid;
+  grid-template-columns: 80px 2fr 1fr 1fr 1fr;
+  padding: 1.2rem 1.5rem;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.userRow:hover {
+  background: rgba(139, 92, 246, 0.05);
+}
+
+@media (max-width: 600px) {
+  .tableHeader {
+    display: none;
+  }
+  .userRow {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+}
+
+.rank {
+  font-family: "Orbitron", monospace;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--color-grey-1);
+}
+
+.rank1 { color: #ffd700; text-shadow: 0 0 8px rgba(255, 215, 0, 0.4); }
+.rank2 { color: #c0c0c0; text-shadow: 0 0 8px rgba(192, 192, 192, 0.4); }
+.rank3 { color: #cd7f32; text-shadow: 0 0 8px rgba(205, 127, 50, 0.4); }
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-purple);
+  box-shadow: var(--box-shadow-neon-secondary);
+}
+
+.avatarFallback {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-black-3);
+  border: 2px solid var(--color-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Orbitron", monospace;
+  color: var(--color-purple);
+  font-weight: bold;
+}
+
+.nameGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-weight: bold;
+  color: var(--color-white-1);
+}
+
+.realName {
+  font-size: 0.85rem;
+  color: var(--color-grey-1);
+}
+
+.xpValue {
+  font-family: "Orbitron", monospace;
+  color: var(--color-green);
+  font-weight: bold;
+}
+
+.statValue {
+  color: var(--color-white-2);
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: var(--color-grey-1);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 3rem;
+  color: var(--color-grey-1);
+}
+
+/* Modal Details Styles */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.modalContainer {
+  background: var(--color-black-1);
+  border: 1px solid var(--color-purple);
+  width: 100%;
+  max-width: 750px;
+  max-height: 85vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  animation: zoomIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.25);
+  overflow: hidden;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  background: transparent;
+  border: none;
+  color: var(--color-grey-1);
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.2s ease;
+}
+
+.closeBtn:hover {
+  color: var(--color-green);
+}
+
+.scrollContent {
+  overflow-y: auto;
+  padding: 3rem 2.5rem;
+}
+
+.modalGrid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 600px) {
+  .modalGrid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+.modalLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.modalAvatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-purple);
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.25);
+}
+
+.modalNickname {
+  font-size: 1.8rem;
+  color: var(--color-white-1);
+  margin: 0;
+}
+
+.modalStats {
+  display: flex;
+  gap: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  width: 100%;
+  justify-content: center;
+  padding-top: 1rem;
+}
+
+.modalStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.modalStatVal {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--color-green);
+}
+
+.modalStatLabel {
+  font-size: 0.75rem;
+  color: var(--color-grey-1);
+}
+
+.modalRight {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: left;
+}
+
+.modalFullname {
+  font-size: 1.2rem;
+  color: var(--color-white-1);
+  margin: 0;
+}
+
+.modalBioTitle {
+  font-size: 1.1rem;
+  color: var(--color-green);
+  margin: 0;
+  font-family: "Share Tech Mono", monospace;
+  text-transform: uppercase;
+}
+
+.modalBio {
+  color: var(--color-white-2);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.achievementsTitle {
+  font-size: 1.1rem;
+  color: var(--color-purple);
+  margin: 0;
+  font-family: "Share Tech Mono", monospace;
+  text-transform: uppercase;
+}
+
+.achievementsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.achievementItem {
+  background: var(--color-black-3);
+  border: 1px solid var(--color-black-2);
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.achName {
+  font-weight: bold;
+  color: var(--color-white-1);
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.achDesc {
+  font-size: 0.85rem;
+  color: var(--color-grey-1);
+}
+
+.achRarity {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.rarityCommon { color: var(--color-grey-1); border: 1px solid var(--color-grey-1); }
+.rarityRare { color: #3b82f6; border: 1px solid #3b82f6; }
+.rarityEpic { color: var(--color-purple); border: 1px solid var(--color-purple); }
+.rarityLegendary { color: #f59e0b; border: 1px solid #f59e0b; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

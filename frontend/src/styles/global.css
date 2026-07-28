@@ -1,9 +1,12 @@
 html,
 body {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
   font-weight: var(--font-weight-medium);
   font-size: 16px;
   min-height: 100%;
+  color: var(--color-white-2);
+  background-color: var(--color-black-4);
+  overflow-x: hidden;
 }
 
 .background {
@@ -11,9 +14,11 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(124.34deg, #0b0b0b 29.71%, #535376 141.14%),
-    linear-gradient(62.03deg, #080808 0%, #111111 67.98%);
-  background-attachment: fixed;
+  background-color: #0a0a0f;
+  background-image:
+    linear-gradient(rgba(0, 255, 136, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 136, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
 .background::before {
@@ -21,47 +26,27 @@ body {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(
-      700px 700px at 100% 0%,
-      rgba(188, 188, 255, 0.18),
-      transparent 80%
-    ),
-    radial-gradient(
-      1400px 1400px at 65% 15%,
-      rgba(117, 117, 196, 0.045),
-      transparent 85%
-    ),
-    radial-gradient(
-      300px 300px at 25% 45%,
-      rgba(117, 117, 196, 0.08),
-      transparent 75%
-    );
-  filter: blur(200px);
+  background:
+    radial-gradient(800px circle at 100% 0%, rgba(139, 92, 246, 0.06), transparent 80%),
+    radial-gradient(1000px circle at 0% 100%, rgba(0, 212, 255, 0.06), transparent 80%),
+    radial-gradient(600px circle at 50% 50%, rgba(0, 255, 136, 0.02), transparent 70%);
+  filter: blur(80px);
 }
 
-.background::after {
+body::after {
   content: "";
   position: fixed;
   inset: 0;
+  z-index: 9999;
   pointer-events: none;
   background: repeating-linear-gradient(
-      to right,
-      rgba(117, 117, 196, 0.12) 0 1px,
-      transparent 1px 100px
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(117, 117, 196, 0.12) 0 1px,
-      transparent 1px 100px
-    );
-  opacity: 0.9;
-  mix-blend-mode: normal;
-  mask-image: radial-gradient(ellipse at center, black 50%, transparent 80%);
-  -webkit-mask-image: radial-gradient(
-    ellipse at center,
-    black 50%,
-    transparent 80%
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.2) 2px,
+    rgba(0, 0, 0, 0.2) 4px
   );
+  opacity: 0.8;
 }
 
 main {
@@ -70,19 +55,20 @@ main {
 }
 
 :root {
+  /* Cyberpunk Color Palette Mapping */
   --color-white-1: #ffffff;
-  --color-white-2: #f3f3f3;
-  --color-grey-1: #b4b4b4;
-  --color-grey-2: #525252;
-  --color-grey-3: #737373;
-  --color-purple: #7575c4;
-  --color-black-1: #0f0f0f;
-  --color-black-2: #1d1d1d;
-  --color-black-3: #2b2b2b;
-  --color-black-4: #0a0a0a;
-  --color-blue: #0c87e1;
-  --color-green: #019161;
-  --color-orange: #ff7a00;
+  --color-white-2: #e0e0e0;
+  --color-grey-1: #8a8a9f;
+  --color-grey-2: #4b4b60;
+  --color-grey-3: #6b7280;
+  --color-purple: #8b5cf6;         /* Secondary Accent - Violet/Purple */
+  --color-black-1: #12121a;         /* Card background */
+  --color-black-2: #2a2a3a;         /* Borders */
+  --color-black-3: #1c1c2e;         /* Elevated background/inputs */
+  --color-black-4: #0a0a0f;         /* Deep void background */
+  --color-blue: #00d4ff;           /* Tertiary Accent - Cyan */
+  --color-green: #00ff88;          /* Primary Accent - Electric Green */
+  --color-orange: #ff7a00;         /* Alert Orange */
 
   --font-weight-thin: 100;
   --font-weight-extra-light: 200;
@@ -104,4 +90,76 @@ main {
   --font-size-3xl: 32px;
   --font-size-4xl: 36px;
   --font-size-5xl: 40px;
+
+  /* Glow Shadows */
+  --box-shadow-neon: 0 0 5px #00ff88, 0 0 10px rgba(0, 255, 136, 0.2);
+  --box-shadow-neon-secondary: 0 0 5px #8b5cf6, 0 0 10px rgba(139, 92, 246, 0.2);
+  --box-shadow-neon-tertiary: 0 0 5px #00d4ff, 0 0 10px rgba(0, 212, 255, 0.2);
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4, h5, h6, 
+[class*="Title"], [class*="title"], [class*="Logo"], [class*="logo"] {
+  font-family: "Orbitron", "Share Tech Mono", monospace !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Glitch Utility */
+.cyber-glitch {
+  position: relative;
+  text-shadow: -1.5px 0 #8b5cf6, 1.5px 0 #00d4ff;
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0%, 100% {
+    text-shadow: -1.5px 0 #8b5cf6, 1.5px 0 #00d4ff;
+  }
+  92% {
+    text-shadow: -1.5px 0 #8b5cf6, 1.5px 0 #00d4ff;
+    transform: skew(0deg);
+  }
+  93% {
+    text-shadow: -3px 0 #8b5cf6, 3px 0 #00d4ff;
+    transform: skew(-2deg);
+  }
+  94% {
+    text-shadow: 1.5px 0 #8b5cf6, -1.5px 0 #00d4ff;
+    transform: skew(1deg);
+  }
+  95% {
+    text-shadow: -1.5px 0 #8b5cf6, 1.5px 0 #00d4ff;
+    transform: skew(0deg);
+  }
+}
+
+/* Chamfer Corners Utility */
+.cyber-chamfer {
+  clip-path: polygon(
+    0 12px, 12px 0,
+    calc(100% - 12px) 0, 100% 12px,
+    100% calc(100% - 12px), calc(100% - 12px) 100%,
+    12px 100%, 0 calc(100% - 12px)
+  );
+}
+
+.cyber-chamfer-sm {
+  clip-path: polygon(
+    0 6px, 6px 0,
+    calc(100% - 6px) 0, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 6px) 100%,
+    6px 100%, 0 calc(100% - 6px)
+  );
+}
+
+/* Tech panel glow effects on hover */
+[class*="Card"], [class*="card"] {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
+}
+
+[class*="Card"]:hover, [class*="card"]:hover {
+  border-color: var(--color-green) !important;
+  box-shadow: var(--box-shadow-neon) !important;
+  transform: translateY(-2px);
 }

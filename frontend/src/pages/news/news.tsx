@@ -2,23 +2,22 @@ import { useState, useEffect } from "react";
 import { getNews } from "@/api";
 import type { NewsItem } from "@/api";
 import NewsCard from "@/components/NewsCard/NewsCard";
+import ZoomModal from "@/components/ZoomModal/ZoomModal";
 import styles from "./news.module.css";
 
 export default function News() {
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<"all" | "upcoming" | "past">("all");
+  const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null);
 
   useEffect(() => {
     loadNews();
-  }, [filter]);
+  }, []);
 
   const loadNews = async () => {
     try {
       setLoading(true);
-      let data;
-      data = await getNews();
-
+      const data = await getNews();
       setNews(data);
     } catch (error) {
       console.error("Error loading news:", error);
@@ -48,6 +47,7 @@ export default function News() {
               image={""}
               date={item.data.created_at}
               type={item.data.status}
+              onNewsClick={() => setSelectedNews(item)}
             />
           ))}
         </div>
@@ -58,6 +58,14 @@ export default function News() {
           <p>Новости не найдены</p>
         </div>
       )}
+
+      <ZoomModal
+        isOpen={selectedNews !== null}
+        onClose={() => setSelectedNews(null)}
+        title={selectedNews?.data.title || ""}
+        date={selectedNews?.data.created_at || ""}
+        content={selectedNews?.data.text || ""}
+      />
     </div>
   );
 }
